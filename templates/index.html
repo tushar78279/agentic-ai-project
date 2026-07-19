@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PC & Laptop Build Advisor - Agentic AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>PC & Laptop Build Advisor</h1>
+        <p class="subtitle">An agentic AI system that plans, researches, checks compatibility, and fixes its own build.</p>
+
+        {% if error %}
+        <div class="error-box">{{ error }}</div>
+        {% endif %}
+
+        <form action="/recommend" method="POST" class="form-box">
+            <label for="budget">Your Budget (in ₹)</label>
+            <input type="text" id="budget" name="budget" placeholder="e.g. 60000" required>
+
+            <label for="use_case">What's it mainly for?</label>
+            <select id="use_case" name="use_case">
+                <option value="gaming">Gaming</option>
+                <option value="ai_ml">AI / Machine Learning</option>
+                <option value="coding">Coding / Programming</option>
+                <option value="video_editing">Video Editing</option>
+                <option value="office_general">Office / General Use</option>
+            </select>
+
+            <label for="device_type">What do you want recommended?</label>
+            <select id="device_type" name="device_type">
+                <option value="both">Both PC build and Laptops</option>
+                <option value="pc">Only PC build</option>
+                <option value="laptop">Only Laptops</option>
+            </select>
+
+            <button type="submit">Generate Recommendation</button>
+            <p class="note">This runs a live AI agent (planning, research, compatibility checks) - may take 15-30 seconds.</p>
+        </form>
+    </div>
+</body>
+</html>

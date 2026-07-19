@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Recommendation - PC & Laptop Advisor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Your Recommendation</h1>
+        <p class="subtitle">Budget: ₹{{ result.budget }} &middot; Use case: {{ result.use_case }} &middot; Showing: {{ result.device_type }}</p>
+        <a href="/" class="back-link">&larr; Try a different budget/use-case</a>
+
+        {% if result.pc_variants %}
+        <h2>PC Build Options</h2>
+        {% for priority, variant in result.pc_variants.items() %}
+        <div class="variant-card">
+            <h3>{{ priority | capitalize }} Build - Total: ₹{{ variant.total_price }}
+                {% if variant.within_budget %}<span class="tag-ok">within budget</span>{% else %}<span class="tag-warn">over budget</span>{% endif %}
+            </h3>
+
+            <table class="parts-table">
+                <tr><th>Component</th><th>Pick</th><th>Price</th><th>Source</th></tr>
+                {% for comp, info in variant.build.items() %}
+                <tr>
+                    <td>{{ comp }}</td>
+                    <td>
+                        {{ info.name }}
+                        {% if info.brand_comparison %}
+                        <div class="brand-reason">
+                            <strong>Why {{ info.brand_comparison.recommended_brand | upper }}:</strong> {{ info.brand_comparison.reason }}
+                        </div>
+                        {% endif %}
+                    </td>
+                    <td>₹{{ info.price }}</td>
+                    <td>
+                        {% if info.link and info.link != "#" %}<a href="{{ info.link }}" target="_blank">{{ info.source }}</a>{% else %}{{ info.source }}{% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+
+            {% if variant.compatibility.issues %}
+            <p class="compat-issue">Compatibility notes: {{ variant.compatibility.issues | join(", ") }}</p>
+            {% else %}
+            <p class="compat-ok">No compatibility issues found. Recommended PSU: {{ variant.compatibility.recommended_psu_watts }}W</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        {% if result.laptops %}
+        <h2>Laptop Options</h2>
+        <table class="parts-table">
+            <tr><th>Laptop</th><th>Specs</th><th>Price</th><th>Source</th></tr>
+            {% for laptop in result.laptops %}
+            <tr>
+                <td>{{ laptop.name }}</td>
+                <td>{{ laptop.specs }}</td>
+                <td>₹{{ laptop.price }}</td>
+                <td>{% if laptop.link and laptop.link != "#" %}<a href="{{ laptop.link }}" target="_blank">{{ laptop.source }}</a>{% else %}{{ laptop.source }}{% endif %}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% endif %}
+
+        {% if result.brand_notes %}
+        <h2>Brand Reliability Notes</h2>
+        {% for category, notes in result.brand_notes.items() %}
+        <details class="brand-notes-block">
+            <summary>{{ category }}</summary>
+            <div class="notes-text">{{ notes | replace("\n", "<br>") | safe }}</div>
+        </details>
+        {% endfor %}
+        {% endif %}
+
+        <details class="trace-block">
+            <summary>Show agent reasoning trace (plan &rarr; research &rarr; critic &rarr; revise)</summary>
+            <pre class="trace-log">{% for line in result.trace %}{{ line }}
+{% endfor %}</pre>
+        </details>
+    </div>
+</body>
+</html>

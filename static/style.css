@@ -1,0 +1,232 @@
+/* ===== Base ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #0f1115;
+    color: #e6e8eb;
+    line-height: 1.5;
+    padding: 24px 16px 60px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+h1 {
+    font-size: 1.9rem;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    color: #9aa2ad;
+    margin-bottom: 24px;
+    font-size: 0.95rem;
+}
+
+.back-link {
+    display: inline-block;
+    color: #7dd3fc;
+    text-decoration: none;
+    margin-bottom: 24px;
+    font-size: 0.9rem;
+}
+.back-link:hover { text-decoration: underline; }
+
+h2 {
+    font-size: 1.3rem;
+    margin: 32px 0 14px;
+    color: #ffffff;
+    border-bottom: 2px solid #2a2f3a;
+    padding-bottom: 8px;
+}
+
+/* ===== Form ===== */
+.form-box {
+    background: #161922;
+    border: 1px solid #2a2f3a;
+    border-radius: 12px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+label {
+    font-size: 0.9rem;
+    color: #c3c9d1;
+    margin-top: 14px;
+    margin-bottom: 4px;
+}
+
+input[type="text"], select {
+    background: #0f1115;
+    border: 1px solid #333944;
+    color: #e6e8eb;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+input[type="text"]:focus, select:focus {
+    outline: none;
+    border-color: #7dd3fc;
+}
+
+button {
+    margin-top: 22px;
+    background: #4f8cff;
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+button:hover { background: #3d76e0; }
+
+.note {
+    margin-top: 12px;
+    font-size: 0.8rem;
+    color: #7d848f;
+    text-align: center;
+}
+
+.error-box {
+    background: #3a1a1a;
+    border: 1px solid #7a3030;
+    color: #ffb4b4;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 0.9rem;
+}
+
+/* ===== Variant cards ===== */
+.variant-card {
+    background: #161922;
+    border: 1px solid #2a2f3a;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 22px;
+}
+
+.variant-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 14px;
+    color: #ffffff;
+}
+
+.tag-ok {
+    background: #1e3a2a;
+    color: #7be0a8;
+    font-size: 0.72rem;
+    padding: 3px 9px;
+    border-radius: 20px;
+    margin-left: 8px;
+    font-weight: 600;
+}
+
+.tag-warn {
+    background: #3a2a1e;
+    color: #f0b467;
+    font-size: 0.72rem;
+    padding: 3px 9px;
+    border-radius: 20px;
+    margin-left: 8px;
+    font-weight: 600;
+}
+
+/* ===== Tables ===== */
+.parts-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 0.9rem;
+}
+
+.parts-table th {
+    text-align: left;
+    color: #9aa2ad;
+    font-weight: 600;
+    padding: 8px 10px;
+    border-bottom: 1px solid #2a2f3a;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.parts-table td {
+    padding: 10px;
+    border-bottom: 1px solid #21252e;
+    vertical-align: top;
+}
+
+.parts-table tr:last-child td { border-bottom: none; }
+
+.parts-table a { color: #7dd3fc; text-decoration: none; }
+.parts-table a:hover { text-decoration: underline; }
+
+.brand-reason {
+    margin-top: 6px;
+    font-size: 0.82rem;
+    color: #a9c6ff;
+    background: #10182a;
+    border-left: 3px solid #4f8cff;
+    padding: 6px 10px;
+    border-radius: 4px;
+}
+
+.compat-issue {
+    margin-top: 12px;
+    color: #f0b467;
+    font-size: 0.88rem;
+    background: #241c10;
+    padding: 10px 12px;
+    border-radius: 6px;
+}
+
+.compat-ok {
+    margin-top: 12px;
+    color: #7be0a8;
+    font-size: 0.88rem;
+}
+
+/* ===== Brand notes & trace (collapsible) ===== */
+.brand-notes-block, .trace-block {
+    background: #161922;
+    border: 1px solid #2a2f3a;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+}
+
+.brand-notes-block summary, .trace-block summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: #e6e8eb;
+}
+
+.notes-text {
+    margin-top: 12px;
+    font-size: 0.88rem;
+    color: #c3c9d1;
+    line-height: 1.7;
+}
+
+.trace-log {
+    margin-top: 12px;
+    background: #0a0c10;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    color: #8fd694;
+    white-space: pre-wrap;
+    max-height: 400px;
+    overflow-y: auto;
+    font-family: 'Consolas', monospace;
+}
