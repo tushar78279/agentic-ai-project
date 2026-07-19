@@ -23,6 +23,13 @@ The full reasoning trace (every step the agent took) is visible in the UI, so yo
 - **Gemini API** - the LLM doing the planning/research/critique
 - **SerpAPI** (optional) - live prices from Amazon, Flipkart, MDComputers
 
+## Screenshots
+   
+   ![Performance Build](input1.png)
+   ![Balanced Build](output1.png)
+   ![Balanced Build](output2.png)
+   ![Balanced Build](output3.png)
+
 ## Setup
 
 1. Clone this repo
